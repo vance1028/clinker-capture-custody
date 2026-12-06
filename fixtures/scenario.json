@@ -1,0 +1,224 @@
+{
+  "parameters": {
+    "window": {
+      "open": 100,
+      "cutoff": 112,
+      "combinedArrival": 109,
+      "separateArrival": 114,
+      "independentArrival": 108
+    },
+    "receiver": {
+      "maxKg": 70
+    },
+    "inventory": {
+      "pipeHeldKg": [
+        10,
+        18
+      ],
+      "confirmedOldKg": 20,
+      "sharedKg": 42,
+      "independentNewKg": 17
+    },
+    "delayBand": [
+      3,
+      7
+    ],
+    "use": {
+      "acceptBulk": true,
+      "acceptPartial": true
+    },
+    "separateBranches": {
+      "early": {
+        "kg": 19,
+        "arrival": 110
+      },
+      "late": {
+        "kg": 23,
+        "arrival": 114
+      }
+    },
+    "ambient": {
+      "referenceDensityKgPerUnit": [
+        0.96,
+        1.02
+      ]
+    },
+    "combinedSourceSections": {
+      "A": [
+        15,
+        26
+      ],
+      "B": [
+        16,
+        27
+      ]
+    }
+  },
+  "devices": [
+    {
+      "id": "old",
+      "mode": "line",
+      "boot": 2,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "new",
+      "mode": "binary",
+      "boot": 3,
+      "history": 7,
+      "receiptDepth": 2
+    },
+    {
+      "id": "sensor",
+      "mode": "udp",
+      "boot": 4,
+      "history": 8,
+      "receiptDepth": 3
+    },
+    {
+      "id": "actuator",
+      "mode": "line",
+      "boot": 5,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "counter",
+      "mode": "binary",
+      "boot": 6,
+      "history": 7,
+      "receiptDepth": 2
+    }
+  ],
+  "events": [
+    [
+      89,
+      "old",
+      "flow",
+      {
+        "batch": "A",
+        "t": [
+          85,
+          89
+        ],
+        "total": 4061
+      }
+    ],
+    [
+      94,
+      "old",
+      "flow",
+      {
+        "batch": "A",
+        "t": [
+          89,
+          94
+        ],
+        "total": 4081
+      }
+    ],
+    [
+      97,
+      "new",
+      "flow",
+      {
+        "batch": "B",
+        "t": [
+          93,
+          97
+        ],
+        "kg": 31
+      }
+    ],
+    [
+      100,
+      "sensor",
+      "fraction",
+      {
+        "where": "buffer",
+        "t": [
+          96,
+          100
+        ],
+        "band": [
+          0.77,
+          0.85
+        ]
+      }
+    ],
+    [
+      104,
+      "actuator",
+      "valve",
+      {
+        "path": "A+B",
+        "actual": true,
+        "at": 104
+      }
+    ],
+    [
+      105,
+      "sensor",
+      "routeObservation",
+      {
+        "section": "isolated",
+        "batch": "C",
+        "kg": 17,
+        "arrival": 108
+      }
+    ],
+    [
+      106,
+      "old",
+      "flow",
+      {
+        "batch": "A",
+        "t": [
+          94,
+          106
+        ],
+        "total": 4091
+      }
+    ],
+    [
+      107,
+      "new",
+      "flow",
+      {
+        "batch": "B",
+        "t": [
+          104,
+          107
+        ],
+        "kg": 23
+      }
+    ],
+    [
+      109,
+      "counter",
+      "receipt",
+      {
+        "id": "prior-A",
+        "kg": 20,
+        "scope": "A",
+        "phase": "held"
+      }
+    ],
+    [
+      109,
+      "counter",
+      "request",
+      {
+        "id": "new-inbound",
+        "scope": [
+          "A",
+          "B",
+          "C"
+        ],
+        "stage": "requested",
+        "at": 112
+      }
+    ]
+  ]
+}
