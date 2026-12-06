@@ -7,6 +7,10 @@
   },
   "scripts": {
     "test": "node --test",
-    "fixture": "node tools/device.mjs"
+    "fixture": "node tools/device.mjs",
+    "scenario": "node tools/run-scenario.mjs",
+    "rehearse": "node tools/rehearse.mjs",
+    "station": "node tools/serve.mjs station",
+    "utilizer": "node tools/serve.mjs utilizer"
   }
 }
